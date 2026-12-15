@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prayer Times & Qiblah</title>
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --sub: #475569; --acc: #047857; --soft: #ecfdf5; --bdr: #e2e8f0; }
+    body.dark { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --sub: #94a3b8; --acc: #10b981; --soft: #064e3b; --bdr: #334155; }
+    body { font-family: system-ui, sans-serif; max-width: 540px; margin: 0 auto; padding: 20px 16px 50px; background: var(--bg); color: var(--text); }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    h1 { margin: 0; font-size: 22px; }
+    .btn { background: var(--card); color: var(--text); border: 1px solid var(--bdr); padding: 6px 12px; font-size: 13px; border-radius: 999px; cursor: pointer; }
+    .hero { background: #047857; color: #fff; border-radius: 18px; padding: 20px; text-align: center; margin-bottom: 16px; }
+    .hero small { opacity: 0.9; font-size: 13px; display: block; }
+    .hero .next-name { font-size: 26px; font-weight: 700; margin: 4px 0; }
+    .hero .timer { font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .card { background: var(--card); border: 1px solid var(--bdr); border-radius: 16px; padding: 16px; margin-bottom: 16px; }
+    .row { display: flex; justify-content: space-between; padding: 12px 10px; border-bottom: 1px solid var(--bdr); font-size: 16px; }
+    .row:last-child { border-bottom: none; }
+    .row.active { background: var(--soft); color: var(--acc); font-weight: 700; border-radius: 10px; }
+    .qiblah-box { text-align: center; }
+    .dial { width: 170px; height: 170px; border-radius: 50%; border: 4px solid var(--acc); margin: 14px auto; position: relative; display: flex; align-items: center; justify-content: center; }
+    .arrow { font-size: 46px; transition: transform 0.15s ease-out; }
+    .meta { font-size: 13px; color: var(--sub); text-align: center; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <h1>🕌 Prayer & Qiblah</h1>
+    <button id="themeBtn" class="btn">🌙 Dark</button>
+  </div>
+  <div id="locMeta" class="meta">Detecting location...</div>
+  <div class="hero">
+    <small id="dateText">Loading date...</small>
+    <div id="nextName" class="next-name">--</div>
+    <div id="countdown" class="timer">--:--:--</div>
+  </div>
+  <div id="timesList" class="card"></div>
+  <div class="card qiblah-box">
+    <strong id="qiblahAngle">Qiblah Direction: --°</strong>
+    <div class="dial"><div id="needle" class="arrow">🕋</div></div>
+    <button id="compassBtn" class="btn">🧭 Enable Live Compass</button>
+    <p id="compassHint" class="meta" style="margin-top:8px;">Hold phone flat and rotate until 🕋 faces straight up.</p>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
