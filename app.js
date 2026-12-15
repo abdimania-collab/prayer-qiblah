@@ -8,8 +8,8 @@ const needle = document.getElementById('needle');
 const compassBtn = document.getElementById('compassBtn');
 const compassHint = document.getElementById('compassHint');
 const themeBtn = document.getElementById('themeBtn');
-const api = ['https:/', api.aladhan.com', 'v1'].join('/');
 
+const api = 'https://' + 'api.aladhan.com' + '/v1';
 let qiblahBearing = 118.9;
 let timings = null;
 
@@ -35,7 +35,11 @@ async function loadTimings(lat, lon, label) {
   qiblahBearing = calcQiblah(lat, lon);
   qiblahAngleEl.textContent = 'Qiblah Direction: ' + qiblahBearing + '° SE';
   try {
-    const r = await fetch(api + '/timings?latitude=' + lat + '&longitude=' + lon + '&method=2');
+    const now = new Date();
+    const dd = String(now.getDate()).padStart(2, '0');
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const yyyy = now.getFullYear();
+    const r = await fetch(api + '/timings/' + dd + '-' + mm + '-' + yyyy + '?latitude=' + lat + '&longitude=' + lon + '&method=3');
     const d = await r.json();
     timings = d.data.timings;
     const h = d.data.date.hijri;
@@ -43,7 +47,7 @@ async function loadTimings(lat, lon, label) {
     updateCountdown();
     setInterval(updateCountdown, 1000);
   } catch (e) {
-    locMeta.textContent = 'Error loading prayer times.';
+    locMeta.textContent = 'Error: ' + e.message;
   }
 }
 
