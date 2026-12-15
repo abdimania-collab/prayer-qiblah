@@ -8,9 +8,8 @@ const needle = document.getElementById('needle');
 const compassBtn = document.getElementById('compassBtn');
 const compassHint = document.getElementById('compassHint');
 const themeBtn = document.getElementById('themeBtn');
-const api = ['https:/', 'https://aladhan.com', 'v1'].join('/');
+const api = ['https:/', api.aladhan.com', 'v1'].join('/');
 
-const api = 'https://' + 'https://aladhan.com' + '/v1';
 let qiblahBearing = 118.9;
 let timings = null;
 
